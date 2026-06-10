@@ -43,6 +43,15 @@ import { formatPrice } from '../../shared/format';
         </button>
       </div>
 
+      <div style="display:flex; justify-content:center; gap:1rem; margin-bottom:1.25rem; align-items:center;">
+        <label style="color:var(--muted); font-size:0.95rem;">Sort:</label>
+        <select (change)="setSort($event)" style="height:36px; padding:0 0.5rem;">
+          <option value="">Default</option>
+          <option value="priceAsc">Price: Low → High</option>
+          <option value="nameAsc">Name: A → Z</option>
+        </select>
+      </div>
+
       <div class="filters" style="display: flex; justify-content: center; gap: 0.75rem; margin-bottom: 2.5rem;">
         @for (cat of categories; track cat.label) {
           <button 
@@ -79,7 +88,7 @@ import { formatPrice } from '../../shared/format';
             <p class="loading" style="margin: 0; color: var(--muted, #8a99ad);">No apparel items matching your selection were found.</p>
           </div>
         } @else {
-          @for (p of products(); track p.id; let i = $index) {
+          @for (p of productsView(); track p.id; let i = $index) {
             <a class="product-card ui-enhanced stagger-in" [style.animation-delay.ms]="i * 45" [routerLink]="['/products', p.id]">
               <div class="img-wrap" [class.suit]="!p.imageUrl && p.imageKey === 'suit'" [class.shirt]="!p.imageUrl && p.imageKey === 'shirt'">
                 @if (p.imageUrl) {
@@ -113,6 +122,7 @@ export class ProductListComponent {
   readonly query = signal('');
   readonly loading = signal(false);
   readonly error = signal('');
+  readonly sortBy = signal('');
   readonly categories = [
     { label: 'All', value: '' },
     { label: 'Suits', value: 'Suits' },
@@ -149,6 +159,25 @@ export class ProductListComponent {
         this.toast.show(msg, 'error', 'Catalog');
       }
     });
+  }
+
+  setSort(event: Event) {
+    const v = (event.target as HTMLSelectElement).value || '';
+    this.sortBy.set(v);
+  }
+
+  // return a non-destructive sorted view of products
+  productsView() {
+    const list = [...this.products()];
+    const s = this.sortBy();
+    if (!s) return list;
+    if (s === 'priceAsc') {
+      return list.sort((a, b) => (a.basePrice || 0) - (b.basePrice || 0));
+    }
+    if (s === 'nameAsc') {
+      return list.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+    }
+    return list;
   }
 
   money = formatPrice;
