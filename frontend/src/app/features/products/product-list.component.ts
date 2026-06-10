@@ -11,23 +11,50 @@ import { formatPrice } from '../../shared/format';
   standalone: true,
   imports: [RouterLink],
   template: `
-    <section class="hero relative overflow-hidden">
+    <section class="hero relative overflow-hidden" style="padding: 4rem 2rem; text-align: center; background: rgba(255,255,255,0.02); border-bottom: 1px solid rgba(255,255,255,0.05);">
       <div class="hero-glow"></div>
       <div class="relative z-10">
-        <h1>Premium Menswear</h1>
-        <p>Handpicked suits and formal shirts for the modern gentleman.</p>
+        <h1 style="font-size: 2.5rem; font-weight: 300; letter-spacing: 0.15rem; margin-bottom: 0.5rem;">
+          Premium Menswear
+        </h1>
+        <p style="color: var(--muted, #8a99ad); font-size: 1.1rem; max-width: 600px; margin: 0 auto;">
+          Handpicked suits and formal shirts for the modern gentleman.
+        </p>
       </div>
     </section>
 
-    <div class="container">
-      <div class="search-bar">
-        <input type="search" [value]="query()" (input)="setQuery($event)" (keydown.enter)="load()" placeholder="Search suits, shirts, navy..." autocomplete="off">
-        <button type="button" class="btn btn-primary btn-sm" (click)="load()">Search</button>
+    <div class="container" style="padding-top: 2.5rem; padding-bottom: 4rem;">
+      
+      <div class="search-bar" style="position: relative; display: flex; gap: 0.75rem; align-items: center; max-width: 600px; margin: 0 auto 2rem auto;">
+        <div style="position: relative; display: flex; align-items: center; flex-grow: 1;">
+          <i class="fas fa-search" style="position: absolute; left: 1rem; color: var(--muted, #8a99ad); opacity: 0.6; pointer-events: none; z-index: 2;"></i>
+          <input 
+            type="search" 
+            [value]="query()" 
+            (input)="setQuery($event)" 
+            (keydown.enter)="load()" 
+            placeholder="Search suits, shirts, navy..." 
+            autocomplete="off"
+            style="margin-bottom: 0 !important; width: 100% !important; padding-left: 2.75rem !important; height: 3rem;"
+          >
+        </div>
+        <button type="button" class="btn btn-primary" (click)="load()" style="display: inline-flex; align-items: center; gap: 0.5rem; height: 3rem; padding: 0 1.5rem;">
+          Search
+        </button>
       </div>
 
-      <div class="filters">
+      <div class="filters" style="display: flex; justify-content: center; gap: 0.75rem; margin-bottom: 2.5rem;">
         @for (cat of categories; track cat.label) {
-          <button type="button" class="filter-btn" [class.active]="category() === cat.value" (click)="selectCategory(cat.value)">
+          <button 
+            type="button" 
+            class="filter-btn" 
+            [class.active]="category() === cat.value" 
+            (click)="selectCategory(cat.value)"
+            style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.25rem; font-size: 0.9rem; transition: all 0.2s;"
+          >
+            @if (cat.value === '') { <i class="fas fa-th-large" style="font-size: 0.85rem;"></i> }
+            @if (cat.value === 'Suits') { <i class="fas fa-user-tie" style="font-size: 0.85rem;"></i> }
+            @if (cat.value === 'Shirts') { <i class="fas fa-tshirt" style="font-size: 0.85rem;"></i> }
             {{ cat.label }}
           </button>
         }
@@ -35,23 +62,38 @@ import { formatPrice } from '../../shared/format';
 
       <div class="product-grid">
         @if (loading()) {
-          <p class="loading ui-shimmer">Loading collection...</p>
+          <div style="text-align: center; padding: 5rem 0; width: 100%; grid-column: 1 / -1;">
+            <i class="fas fa-spinner fa-spin" style="font-size: 2.5rem; color: var(--gold, #d4af37); margin-bottom: 1rem;"></i>
+            <p class="loading ui-shimmer" style="margin: 0; color: var(--muted, #8a99ad);">Loading collection...</p>
+          </div>
         } @else if (error()) {
-          <p class="error-msg">{{ error() }}</p>
+          <div style="text-align: center; padding: 4rem 2rem; border: 1px dashed rgba(255,107,107,0.2); border-radius: 8px; width: 100%; grid-column: 1 / -1;">
+            <i class="fas fa-exclamation-triangle" style="font-size: 2rem; color: #ff6b6b; margin-bottom: 1rem;"></i>
+            <p class="error-msg" style="margin: 0;">{{ error() }}</p>
+          </div>
         } @else if (!products().length) {
-          <p class="loading">No products found.</p>
+          <div style="text-align: center; padding: 5rem 2rem; border: 1px dashed rgba(255,255,255,0.08); border-radius: 8px; width: 100%; grid-column: 1 / -1;">
+            <i class="fas fa-folder-open" style="font-size: 3rem; color: var(--muted, #8a99ad); opacity: 0.3; margin-bottom: 1rem; display: block;"></i>
+            <p class="loading" style="margin: 0; color: var(--muted, #8a99ad);">No apparel items matching your selection were found.</p>
+          </div>
         } @else {
           @for (p of products(); track p.id; let i = $index) {
             <a class="product-card ui-enhanced stagger-in" [style.animation-delay.ms]="i * 45" [routerLink]="['/products', p.id]">
               <div class="img-wrap" [class.suit]="!p.imageUrl && p.imageKey === 'suit'" [class.shirt]="!p.imageUrl && p.imageKey === 'shirt'">
                 @if (p.imageUrl) {
                   <img [src]="p.imageUrl" [alt]="p.name">
+                } @else {
+                  <div style="display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; background: rgba(255,255,255,0.01);">
+                    <i class="fas" [class.fa-user-tie]="p.imageKey === 'suit'" [class.fa-tshirt]="p.imageKey === 'shirt'" style="font-size: 3rem; opacity: 0.15; color: var(--muted, #8a99ad);"></i>
+                  </div>
                 }
               </div>
               <div class="info">
-                <span class="category">{{ p.category }}</span>
+                <span class="category" style="display: flex; align-items: center; gap: 0.35rem;">
+                  <i class="far fa-bookmark" style="font-size: 0.75rem;"></i> {{ p.category }}
+                </span>
                 <h3>{{ p.name }}</h3>
-                <p class="price">{{ money(p.basePrice) }}</p>
+                <p class="price" style="color: var(--gold, #d4af37); font-weight: 600;">{{ money(p.basePrice) }}</p>
               </div>
             </a>
           }
