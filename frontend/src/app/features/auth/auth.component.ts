@@ -22,9 +22,9 @@ import { ToastService } from '../../shared/toast.service';
         </div>
 
         @if (mode === 'login') {
-          <input [(ngModel)]="email" placeholder="Email" type="email">
+          <input [(ngModel)]="email" placeholder="Email" type="email" (keydown.enter)="onEnter()">
           <div class="input-with-icon">
-            <input [(ngModel)]="password" [type]="showPassword ? 'text' : 'password'" placeholder="Password">
+            <input [(ngModel)]="password" [type]="showPassword ? 'text' : 'password'" placeholder="Password" (keydown.enter)="onEnter()">
             <button type="button" class="icon-btn" (click)="togglePassword('password')" aria-label="Toggle password visibility">
               <svg *ngIf="!showPassword" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
               <svg *ngIf="showPassword" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a20.8 20.8 0 0 1 5.06-6.06"></path><path d="M1 1l22 22"></path></svg>
@@ -34,10 +34,10 @@ import { ToastService } from '../../shared/toast.service';
         }
 
         @if (mode === 'register') {
-          <input [(ngModel)]="username" placeholder="Username">
-          <input [(ngModel)]="email" placeholder="Email" type="email">
+          <input [(ngModel)]="username" placeholder="Username" (keydown.enter)="onEnter()">
+          <input [(ngModel)]="email" placeholder="Email" type="email" (keydown.enter)="onEnter()">
           <div class="input-with-icon">
-            <input [(ngModel)]="password" [type]="showPassword ? 'text' : 'password'" placeholder="Password">
+            <input [(ngModel)]="password" [type]="showPassword ? 'text' : 'password'" placeholder="Password" (keydown.enter)="onEnter()">
             <button type="button" class="icon-btn" (click)="togglePassword('password')" aria-label="Toggle password visibility">
               <svg *ngIf="!showPassword" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
               <svg *ngIf="showPassword" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a20.8 20.8 0 0 1 5.06-6.06"></path><path d="M1 1l22 22"></path></svg>
@@ -50,17 +50,17 @@ import { ToastService } from '../../shared/toast.service';
         }
 
         @if (mode === 'verify') {
-          <input [(ngModel)]="email" placeholder="Email" type="email">
-          <input [(ngModel)]="otp" placeholder="6 digit OTP" maxlength="6">
+          <input [(ngModel)]="email" placeholder="Email" type="email" (keydown.enter)="onEnter()">
+          <input [(ngModel)]="otp" placeholder="6 digit OTP" maxlength="6" (keydown.enter)="onEnter()">
           <button class="btn btn-primary" type="button" (click)="verify()">Verify OTP</button>
           <button class="btn btn-outline" type="button" (click)="resend()">Resend OTP</button>
         }
 
         @if (mode === 'reset') {
-          <input [(ngModel)]="email" placeholder="Email" type="email">
-          <input [(ngModel)]="otp" placeholder="OTP" maxlength="6">
+          <input [(ngModel)]="email" placeholder="Email" type="email" (keydown.enter)="onEnter()">
+          <input [(ngModel)]="otp" placeholder="OTP" maxlength="6" (keydown.enter)="onEnter()">
           <div class="input-with-icon">
-            <input [(ngModel)]="newPassword" [type]="showNewPassword ? 'text' : 'password'" placeholder="New password">
+            <input [(ngModel)]="newPassword" [type]="showNewPassword ? 'text' : 'password'" placeholder="New password" (keydown.enter)="onEnter()">
             <button type="button" class="icon-btn" (click)="togglePassword('new')" aria-label="Toggle new password visibility">
               <svg *ngIf="!showNewPassword" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
               <svg *ngIf="showNewPassword" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a20.8 20.8 0 0 1 5.06-6.06"></path><path d="M1 1l22 22"></path></svg>
@@ -100,6 +100,14 @@ export class AuthComponent {
   togglePassword(field: 'password' | 'new') {
     if (field === 'password') this.showPassword = !this.showPassword;
     else this.showNewPassword = !this.showNewPassword;
+  }
+
+  onEnter() {
+    // trigger action appropriate to current mode
+    if (this.mode === 'login') this.login();
+    else if (this.mode === 'register') this.register();
+    else if (this.mode === 'verify') this.verify();
+    else if (this.mode === 'reset') this.reset();
   }
 
   get modeTitle() {
