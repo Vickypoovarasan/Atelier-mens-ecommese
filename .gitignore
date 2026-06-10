@@ -1,0 +1,50 @@
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+
+# ----- Java / Maven -----
+/target/
+*.iml
+*.class
+/.mvn/
+/.settings/
+/.project
+/.classpath
+
+# ----- Spring Boot -----
+/target/
+
+# ----- Frontend / Node -----
+/frontend/node_modules/
+/frontend/dist/
+/frontend/build/
+/frontend/.env
+
+# If you build frontend into backend static folder
+/frontend/dist/
+
+# ----- IDEs -----
+.vscode/
+.idea/
+
+# ----- OS -----
+.DS_Store
+Thumbs.db
+
+# ----- Logs -----
+*.log
+
+# ----- Environment -----
+.env
+
+# ----- Misc -----
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# JetBrains
+*.iws
+out/
