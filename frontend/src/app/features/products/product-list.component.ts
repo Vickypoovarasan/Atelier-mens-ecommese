@@ -48,6 +48,7 @@ import { formatPrice } from '../../shared/format';
         <select (change)="setSort($event)" style="height:36px; padding:0 0.5rem;">
           <option value="">Default</option>
           <option value="priceAsc">Price: Low → High</option>
+          <option value="priceDesc">Price: High → Low</option>
           <option value="nameAsc">Name: A → Z</option>
         </select>
       </div>
@@ -173,6 +174,9 @@ export class ProductListComponent {
     if (!s) return list;
     if (s === 'priceAsc') {
       return list.sort((a, b) => (a.basePrice || 0) - (b.basePrice || 0));
+    }
+    if (s === 'priceDesc') {
+      return list.sort((a, b) => (b.basePrice || 0) - (a.basePrice || 0));
     }
     if (s === 'nameAsc') {
       return list.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
