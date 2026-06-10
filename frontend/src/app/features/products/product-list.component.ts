@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, OnDestroy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { ApiService } from '../../core/api.service';
@@ -26,19 +26,21 @@ import { formatPrice } from '../../shared/format';
     <div class="container" style="padding-top: 2.5rem; padding-bottom: 4rem;">
       
       <div class="search-bar" style="position: relative; display: flex; gap: 0.75rem; align-items: center; max-width: 600px; margin: 0 auto 2rem auto;">
-        <div style="position: relative; display: flex; align-items: center; flex-grow: 1;">
-          <i class="fas fa-search" style="position: absolute; left: 1rem; color: var(--muted, #8a99ad); opacity: 0.6; pointer-events: none; z-index: 2;"></i>
+          <div style="position: relative; display: flex; align-items: center; flex-grow: 1;">
+          <i class="fas fa-search" aria-hidden="true" style="position: absolute; left: 1rem; color: var(--muted, #8a99ad); opacity: 0.6; pointer-events: none; z-index: 2;"></i>
           <input 
+            id="search-input"
             type="search" 
             [value]="query()" 
             (input)="setQuery($event)" 
             (keydown.enter)="load()" 
             placeholder="Search suits, shirts, navy..." 
             autocomplete="off"
+            aria-label="Search products"
             style="margin-bottom: 0 !important; width: 100% !important; padding-left: 2.75rem !important; height: 3rem;"
           >
         </div>
-        <button type="button" class="btn btn-primary" (click)="load()" style="display: inline-flex; align-items: center; gap: 0.5rem; height: 3rem; padding: 0 1.5rem;">
+          <button type="button" aria-label="Search" class="btn btn-primary" (click)="load()" style="display: inline-flex; align-items: center; gap: 0.5rem; height: 3rem; padding: 0 1.5rem;">
           Search
         </button>
       </div>
@@ -60,6 +62,7 @@ import { formatPrice } from '../../shared/format';
             class="filter-btn" 
             [class.active]="category() === cat.value" 
             (click)="selectCategory(cat.value)"
+            [attr.aria-pressed]="category() === cat.value"
             style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.25rem; font-size: 0.9rem; transition: all 0.2s;"
           >
             @if (cat.value === '') { <i class="fas fa-th-large" style="font-size: 0.85rem;"></i> }
@@ -115,6 +118,7 @@ import { formatPrice } from '../../shared/format';
   `
 })
 export class ProductListComponent {
+  private searchShortcutHandler: (e: KeyboardEvent) => void;
   private readonly api = inject(ApiService);
   private readonly toast = inject(ToastService);
 
@@ -134,6 +138,20 @@ export class ProductListComponent {
 
   constructor() {
     this.load();
+    // focus search when user presses '/'
+    this.searchShortcutHandler = (e: KeyboardEvent) => {
+      const tag = (document.activeElement && (document.activeElement as HTMLElement).tagName) || '';
+      if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA') {
+        e.preventDefault();
+        const el = document.getElementById('search-input') as HTMLInputElement | null;
+        el?.focus();
+      }
+    };
+    document.addEventListener('keydown', this.searchShortcutHandler);
+  }
+
+  ngOnDestroy(): void {
+    document.removeEventListener('keydown', this.searchShortcutHandler);
   }
 
   setQuery(event: Event) {
