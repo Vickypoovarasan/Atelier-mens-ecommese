@@ -55,6 +55,8 @@ import { formatPrice } from '../../shared/format';
             @if (cat.value === '') { <i class="fas fa-th-large" style="font-size: 0.85rem;"></i> }
             @if (cat.value === 'Suits') { <i class="fas fa-user-tie" style="font-size: 0.85rem;"></i> }
             @if (cat.value === 'Shirts') { <i class="fas fa-tshirt" style="font-size: 0.85rem;"></i> }
+            @if (cat.value === 'Watch') { <i class="fas fa-clock" style="font-size: 0.85rem;"></i> }
+            @if (cat.value === 'Traditional wear') { <i class="fas fa-flag" style="font-size: 0.85rem;"></i> }
             {{ cat.label }}
           </button>
         }
@@ -114,7 +116,9 @@ export class ProductListComponent {
   readonly categories = [
     { label: 'All', value: '' },
     { label: 'Suits', value: 'Suits' },
-    { label: 'Shirts', value: 'Shirts' }
+    { label: 'Shirts', value: 'Shirts' },
+    {label: 'Watches', value: 'Watch' },
+    {label: 'Traditional wear', value: 'Traditional wear' }
   ];
 
   constructor() {
