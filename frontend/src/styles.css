@@ -398,6 +398,25 @@ button, input, textarea, select { font: inherit; }
 
 .feature-card, .newsletter-card, .review-card {
   padding: 2rem;
+
+/* Input with inline icon (password visibility) */
+.input-with-icon { position: relative; display: flex; align-items: center; }
+.input-with-icon input { flex: 1; padding-right: 2.5rem; }
+.icon-btn {
+  position: absolute;
+  right: 6px;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  width: 36px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.icon-btn:hover { color: var(--text); background: rgba(255,255,255,0.03); }
   border-radius: 8px;
   background: var(--surface);
   border: 1px solid rgba(255,255,255,0.04);
