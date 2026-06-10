@@ -21,6 +21,10 @@ target/
 /frontend/node_modules/
 /frontend/dist/
 /frontend/build/
+/frontend/.angular/
+
+# Angular compiler / cache
+/frontend/.angular/cache/
 /frontend/.env
 
 # If you build frontend into backend static folder
