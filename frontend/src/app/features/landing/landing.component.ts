@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-
+import { AuthService } from '../../core/auth.service';
+ 
 @Component({
   selector: 'app-landing',
   standalone: true,
@@ -19,7 +20,7 @@ import { RouterLink } from '@angular/router';
         }
       </div>
     </section>
-
+ 
     <section class="landing-hero" style="position: relative; overflow: hidden; padding: 6rem 2rem; min-height: 80vh; display: flex; align-items: center;">
       <div class="hero-slides" aria-hidden="true">
         <div class="hero-slide slide-one"></div>
@@ -31,21 +32,28 @@ import { RouterLink } from '@angular/router';
           <i class="fas fa-crown" style="font-size: 0.75rem;"></i> Men's Threads Atelier
         </p>
         <h1 style="font-size: 2.25rem; font-weight: 300; line-height: 1.4; margin-bottom: 1rem; color: #fff;">Built for the modern man who values premium fit and effortless style.</h1>
-        <p style="color: var(--muted, #8a99ad); font-size: 1.05rem; line-height: 1.6; margin-bottom: 2rem;">Discover crisp tailored essentials, elevated streetwear, and seamless shopping across your favorite collections.</p>
+        <p style="color: var(--muted, #8a99ad); font-size: 1.05rem; line-height: 1.6; margin-bottom: 2rem;">
+          @if (auth.session().loggedIn) {
+            Welcome back, <strong style="color: var(--gold, #d4af37);">{{ auth.isAdmin() ? 'Admin' : (auth.session().email || '').split('@')[0] || 'User' }}</strong>!<br>
+          }
+          Discover crisp tailored essentials, elevated streetwear, and seamless shopping across your favorite collections.
+        </p>
         <div class="hero-actions" style="display: flex; flex-wrap: wrap; gap: 1rem;">
           <a routerLink="/shop" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 0.5rem; height: 3rem; padding: 0 1.75rem;">
             <i class="fas fa-shopping-bag"></i> Shop Now
           </a>
-          <a routerLink="/login" class="btn btn-outline" style="display: inline-flex; align-items: center; gap: 0.5rem; height: 3rem; padding: 0 1.5rem;">
-            <i class="fas fa-sign-in-alt"></i> Login
-          </a>
-          <a routerLink="/register" class="btn btn-outline" style="display: inline-flex; align-items: center; gap: 0.5rem; height: 3rem; padding: 0 1.5rem;">
-            <i class="fas fa-user-plus"></i> Register
-          </a>
+          @if (!auth.session().loggedIn) {
+            <a routerLink="/login" class="btn btn-outline" style="display: inline-flex; align-items: center; gap: 0.5rem; height: 3rem; padding: 0 1.5rem;">
+              <i class="fas fa-sign-in-alt"></i> Login
+            </a>
+            <a routerLink="/register" class="btn btn-outline" style="display: inline-flex; align-items: center; gap: 0.5rem; height: 3rem; padding: 0 1.5rem;">
+              <i class="fas fa-user-plus"></i> Register
+            </a>
+          }
         </div>
       </div>
     </section>
-
+ 
     <section class="container featured-banner" style="margin-top: 4rem; margin-bottom: 4rem;">
       <h2 class="section-title" style="display: flex; align-items: center; gap: 0.5rem; font-size: 1.5rem; font-weight: 400; margin-bottom: 1.5rem;">
         <i class="fas fa-star" style="color: var(--gold, #d4af37); font-size: 1.1rem;"></i> Featured Collection
@@ -61,7 +69,7 @@ import { RouterLink } from '@angular/router';
         </div>
       </article>
     </section>
-
+ 
     <section class="container collection-section" style="margin-bottom: 4rem;">
       <h2 class="section-title" style="display: flex; align-items: center; gap: 0.5rem; font-size: 1.5rem; font-weight: 400; margin-bottom: 1.5rem;">
         <i class="fas fa-th-large" style="color: var(--gold, #d4af37); font-size: 1.1rem;"></i> Signature Lookbooks
@@ -80,7 +88,7 @@ import { RouterLink } from '@angular/router';
         }
       </div>
     </section>
-
+ 
     <section class="container" style="margin-bottom: 4rem;">
       <h2 class="section-title" style="display: flex; align-items: center; gap: 0.5rem; font-size: 1.5rem; font-weight: 400; margin-bottom: 1.5rem;">
         <i class="fas fa-shield-alt" style="color: var(--gold, #d4af37); font-size: 1.1rem;"></i> Why Choose Men's Threads
@@ -97,7 +105,7 @@ import { RouterLink } from '@angular/router';
         }
       </div>
     </section>
-
+ 
     <section class="badge-strip container" style="display: flex; flex-wrap: wrap; justify-content: space-around; gap: 1.5rem; padding: 1.5rem 1rem; border-top: 1px solid rgba(255,255,255,0.04); border-bottom: 1px solid rgba(255,255,255,0.04); margin-bottom: 4rem; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05rem; color: var(--muted, #8a99ad);">
       <div style="display: flex; align-items: center; gap: 0.4rem;"><i class="fas fa-shipping-fast" style="color: var(--gold, #d4af37);"></i> Free shipping</div>
       <div style="display: flex; align-items: center; gap: 0.4rem;"><i class="fas fa-undo" style="color: var(--gold, #d4af37);"></i> Easy returns</div>
@@ -105,7 +113,7 @@ import { RouterLink } from '@angular/router';
       <div style="display: flex; align-items: center; gap: 0.4rem;"><i class="fas fa-tape" style="color: var(--gold, #d4af37);"></i> Fit guarantee</div>
       <div style="display: flex; align-items: center; gap: 0.4rem;"><i class="fas fa-map-marker-alt" style="color: var(--gold, #d4af37);"></i> Made in India</div>
     </section>
-
+ 
     <section class="container newsletter-panel" style="margin-bottom: 5rem;">
       <div class="newsletter-card" style="padding: 3rem; background: linear-gradient(135deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0) 100%); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px;">
         <div>
@@ -118,8 +126,8 @@ import { RouterLink } from '@angular/router';
         <form class="newsletter-form" style="display: flex; gap: 0.75rem; align-items: center; margin-top: 1.5rem;">
           <div style="position: relative; display: flex; align-items: center; flex-grow: 1; max-width: 400px;">
             <i class="far fa-envelope-open" style="position: absolute; left: 1rem; color: var(--muted, #8a99ad); opacity: 0.6; pointer-events: none;"></i>
-            <input 
-              type="email" 
+            <input
+              type="email"
               placeholder="Enter your email address"
               style="margin-bottom: 0 !important; width: 100% !important; padding-left: 2.75rem !important; height: 3rem;"
             >
@@ -130,7 +138,7 @@ import { RouterLink } from '@angular/router';
         </form>
       </div>
     </section>
-
+ 
     <section class="reviews-marquee" style="background: rgba(255,255,255,0.01); padding: 4rem 0; border-top: 1px solid rgba(255,255,255,0.03); border-bottom: 1px solid rgba(255,255,255,0.03); margin-bottom: 4rem;">
       <div class="container" style="text-align: center; margin-bottom: 2rem;">
         <h2 class="section-title" style="justify-content: center; display: flex; align-items: center; gap: 0.5rem; font-size: 1.5rem; font-weight: 400; margin-bottom: 0.5rem;">
@@ -150,7 +158,7 @@ import { RouterLink } from '@angular/router';
         }
       </div>
     </section>
-
+ 
     <footer class="footer" style="background: #060911; border-top: 1px solid rgba(255,255,255,0.05); padding: 4rem 0 2rem 0; font-size: 0.9rem;">
       <div class="container footer-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2.5rem; margin-bottom: 3rem;">
         <div>
@@ -197,6 +205,8 @@ import { RouterLink } from '@angular/router';
   `
 })
 export class LandingComponent {
+  readonly auth = inject(AuthService);
+ 
   readonly collections = [
     {
       label: 'Tailored',
@@ -214,14 +224,14 @@ export class LandingComponent {
       image: 'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=1200&q=80'
     }
   ];
-
+ 
   // Upgraded data structure to reference class identifiers smoothly in the UI
   readonly features = [
     { iconClass: 'fa-gem', title: 'Curated luxury essentials', copy: 'Designed for confident wear and effortless wardrobe elevation.' },
     { iconClass: 'fa-bolt', title: 'Fast checkout', copy: 'Secure payment and quick delivery make shopping smooth every time.' },
     { iconClass: 'fa-shield-alt', title: 'Trusted experience', copy: 'Every order is backed by customer-first support and transparent returns.' }
   ];
-
+ 
   readonly reviews = [
     { name: 'Rahul S., Chennai', copy: 'The fit on the luxury shirts is incredible. It drapes perfectly around the shoulders.' },
     { name: 'Vikram Malhotra', copy: 'Hands down the best smart-casual shirts I own. The fabric feels premium immediately.' },
@@ -229,6 +239,7 @@ export class LandingComponent {
     { name: 'Rohan Mehra', copy: 'Atelier has completely elevated my office wardrobe essentials.' },
     { name: 'Dev Anand, Mumbai', copy: 'The smart staples are comfortable, structured, and hold up beautifully.' }
   ];
-
+ 
   readonly duplicatedReviews = [...this.reviews, ...this.reviews];
 }
+ 

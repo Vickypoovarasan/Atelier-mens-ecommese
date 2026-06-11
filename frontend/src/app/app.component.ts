@@ -12,7 +12,7 @@ import { ToastComponent } from './shared/toast.component';
     <nav class="navbar ui-enhanced" style="display: flex; align-items: center; justify-content: space-between; padding: 1rem 2rem; border-bottom: 1px solid rgba(255,255,255,0.05); background: rgba(10, 15, 26, 0.85); backdrop-filter: blur(12px); sticky: top; z-index: 1000;">
       
       <a routerLink="/landing" class="brand" style="font-size: 1.5rem; font-weight: 300; letter-spacing: 0.25rem; text-decoration: none; color: #fff; display: flex; align-items: center; gap: 0.5rem;">
-        <span style="color: var(--gold, #d4af37); font-weight: 400;">A</span>TELIER
+        <span style="color: var(--gold, #d4af37); font-weight: 400;">ATELIER</span>
       </a>
       
       <div class="nav-links" style="display: flex; align-items: center; gap: 1.5rem;">
